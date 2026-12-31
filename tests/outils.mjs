@@ -1,0 +1,4 @@
+/** Petit serveur de fichiers commun aux tests : publie un dossier sous /brodiro-run/, comme GitHub Pages. */
+import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path';
+const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', png: 'image/png', glb: 'model/gltf-binary', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
+export const servir = (dir, port) => new Promise(ok => { const s = http.createServer((q, r) => { const u = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (!u.startsWith('/brodiro-run/')) { r.writeHead(404); return r.end(); } fs.readFile(path.join(dir, u.slice(12).replace(/\/$/, '/index.html')), (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': MIME[u.endsWith('/') ? 'html' : u.split('.').pop()] ?? 'application/octet-stream', 'cache-control': 'max-age=600' }); r.end(d); }); }).listen(port, () => ok(s)); });

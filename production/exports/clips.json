@@ -1,0 +1,134 @@
+{
+ "walk": {
+  "dur": 1.0,
+  "loop": true
+ },
+ "run_slow": {
+  "dur": 0.6,
+  "loop": true
+ },
+ "run": {
+  "dur": 0.4666666666666667,
+  "loop": true
+ },
+ "run_fast": {
+  "dur": 0.4,
+  "loop": true
+ },
+ "sprint": {
+  "dur": 0.3333333333333333,
+  "loop": true
+ },
+ "idle": {
+  "dur": 2.6,
+  "loop": true
+ },
+ "idle_look": {
+  "dur": 3.4,
+  "loop": false
+ },
+ "idle_helmet": {
+  "dur": 2.6,
+  "loop": false
+ },
+ "idle_flap": {
+  "dur": 2.0,
+  "loop": false
+ },
+ "idle_turn": {
+  "dur": 3.0,
+  "loop": false
+ },
+ "idle_silly": {
+  "dur": 3.0,
+  "loop": false
+ },
+ "shift_left": {
+  "dur": 0.3,
+  "loop": false
+ },
+ "shift_right": {
+  "dur": 0.3,
+  "loop": false
+ },
+ "jump_start": {
+  "dur": 0.16666666666666666,
+  "loop": false
+ },
+ "jump_rise": {
+  "dur": 0.3333333333333333,
+  "loop": true
+ },
+ "jump_hang": {
+  "dur": 0.5,
+  "loop": true
+ },
+ "jump_fall": {
+  "dur": 0.4,
+  "loop": true
+ },
+ "land": {
+  "dur": 0.23333333333333334,
+  "loop": false
+ },
+ "slide_in": {
+  "dur": 0.13333333333333333,
+  "loop": false
+ },
+ "slide": {
+  "dur": 0.5,
+  "loop": true
+ },
+ "slide_out": {
+  "dur": 0.16666666666666666,
+  "loop": false
+ },
+ "roll": {
+  "dur": 0.5333333333333333,
+  "loop": false
+ },
+ "stumble": {
+  "dur": 0.6,
+  "loop": false
+ },
+ "fly": {
+  "dur": 0.8,
+  "loop": true
+ },
+ "brodiro_mode": {
+  "dur": 0.3,
+  "loop": true
+ },
+ "squawk": {
+  "dur": 0.8,
+  "loop": false
+ },
+ "hit": {
+  "dur": 0.9333333333333333,
+  "loop": false
+ },
+ "def_dizzy": {
+  "dur": 1.6,
+  "loop": true
+ },
+ "def_beak": {
+  "dur": 2.6,
+  "loop": false
+ },
+ "def_pretend": {
+  "dur": 3.4,
+  "loop": false
+ },
+ "def_stare": {
+  "dur": 3.0,
+  "loop": false
+ },
+ "victory": {
+  "dur": 1.3,
+  "loop": true
+ },
+ "record_dance": {
+  "dur": 2.4,
+  "loop": true
+ }
+}

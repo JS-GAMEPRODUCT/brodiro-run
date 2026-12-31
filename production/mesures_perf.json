@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-31T13:31:29.279Z",
+ "jeu": [
+  {
+   "qualite": "low",
+   "processeur": "÷1",
+   "ips": 59.7,
+   "median": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "calcul": 0.78,
+   "appels": 63,
+   "triangles": 119468,
+   "rendu": "424x917",
+   "etat": "run"
+  },
+  {
+   "qualite": "medium",
+   "processeur": "÷1",
+   "ips": 59.8,
+   "median": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "calcul": 0.93,
+   "appels": 79,
+   "triangles": 181554,
+   "rendu": "682x1477",
+   "etat": "run"
+  },
+  {
+   "qualite": "high",
+   "processeur": "÷1",
+   "ips": 59.7,
+   "median": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "calcul": 0.96,
+   "appels": 88,
+   "triangles": 222814,
+   "rendu": "780x1688",
+   "etat": "run"
+  },
+  {
+   "qualite": "low",
+   "processeur": "÷4",
+   "ips": 56.8,
+   "median": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "calcul": 3.64,
+   "appels": 64,
+   "triangles": 116530,
+   "rendu": "487x1055",
+   "etat": "run"
+  },
+  {
+   "qualite": "medium",
+   "processeur": "÷4",
+   "ips": 56.6,
+   "median": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "calcul": 4.28,
+   "appels": 77,
+   "triangles": 177834,
+   "rendu": "682x1477",
+   "etat": "run"
+  },
+  {
+   "qualite": "high",
+   "processeur": "÷4",
+   "ips": 56.5,
+   "median": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "calcul": 4.5,
+   "appels": 89,
+   "triangles": 216808,
+   "rendu": "780x1688",
+   "etat": "run"
+  },
+  {
+   "qualite": "low",
+   "processeur": "÷6",
+   "ips": 51.9,
+   "median": 16.7,
+   "p95": 16.8,
+   "p99": 16.9,
+   "calcul": 5.58,
+   "appels": 59,
+   "triangles": 110180,
+   "rendu": "487x1055",
+   "etat": "run"
+  }
+ ],
+ "chargement": [
+  {
+   "cas": "local",
+   "secondes": 0.3,
+   "Mo": 2.77,
+   "fichiers": 28
+  },
+  {
+   "cas": "4G rapide 9 Mbit/s, processeur ÷4",
+   "secondes": 3.9,
+   "Mo": 2.77,
+   "fichiers": 28
+  },
+  {
+   "cas": "4G lente 1,6 Mbit/s, processeur ÷4",
+   "secondes": 16.5,
+   "Mo": 2.77,
+   "fichiers": 28
+  }
+ ],
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

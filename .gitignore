@@ -1,0 +1,26 @@
+node_modules/
+dist/
+*.blend1
+*.blend2
+.vite/
+test-results/
+playwright-report/
+production/renders/**/frames/
+__pycache__/
+*.log
+tmp/
+production/renders/*.mp4
+livrables/videos/
+
+supabase/functions/jeu/api.js
+supabase/.temp/
+supabase/.branches/
+.env
+.env.*
+!.env.example
+dist-public/
+# Configuration personnelle de ce PC : jamais publiée
+.mcp.json
+.claude/
+CLAUDE.local.md
+production/after-effects/Comptes rendus*/

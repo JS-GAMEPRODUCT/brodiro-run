@@ -1,0 +1,12 @@
+// GLB bruts -> GLB web (quantification + Meshopt), textures -> WebP. Produit public/assets et un rapport.
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions'; import { resample, prune, dedup, quantize, reorder, weld, textureCompress } from '@gltf-transform/functions'; import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer'; import sharp from 'sharp'; import fs from 'node:fs';
+await MeshoptEncoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+const E = 'production/exports/', O = 'public/assets/models/', T = 'public/assets/textures/'; fs.mkdirSync(O, { recursive: true }); fs.mkdirSync(T, { recursive: true }); const only = process.argv.slice(2); const rep = {};
+const kb = f => +(fs.statSync(f).size / 1024).toFixed(1); const want = n => !only.length || only.includes(n);
+for (const n of ['brodiro', 'obstacles', 'scenery', 'items']) { if (!want(n) || !fs.existsSync(E + n + '_raw.glb')) continue; const d = await io.read(E + n + '_raw.glb'); const char = n === 'brodiro';
+  if (char) for (const t of d.getRoot().listTextures()) t.dispose();
+  await d.transform(dedup({ keepUniqueNames: true }), ...(char ? [resample({ tolerance: 2e-4 })] : []), prune({ keepAttributes: true, keepLeaves: true }), weld(), reorder({ encoder: MeshoptEncoder, target: 'size' }), quantize({ quantizePosition: char ? 14 : 13, quantizeNormal: 8, quantizeTexcoord: 12, quantizeColor: 8, quantizeWeight: 8, quantizationVolume: char ? 'scene' : 'mesh' }));
+  d.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.FILTER }); await io.write(O + n + '.glb', d); rep[n] = kb(O + n + '.glb'); }
+if (want('textures')) { const q = { color: 88, normal: 84, orm: 80 }; for (const g of ['body', 'gear']) for (const m of ['color', 'normal', 'orm']) { const f = `brodiro_${g}_${m}`; await sharp(`production/textures/${f}.png`).resize(m === 'orm' ? 512 : 1024).webp({ quality: q[m], effort: 6 }).toFile(T + f + '.webp'); rep[f] = kb(T + f + '.webp'); }
+  await sharp('production/textures/atlas.png').removeAlpha().webp({ quality: 86, effort: 6 }).toFile(T + 'atlas.webp'); rep.atlas = kb(T + 'atlas.webp'); }
+console.log(rep, 'total Ko', Object.values(rep).reduce((a, b) => a + b, 0).toFixed(0));

@@ -1,0 +1,17 @@
+export type SkinId = 'classic' | 'recrue' | 'pilote' | 'commando' | 'general' | 'pirate' | 'conducteur' | 'vip' | 'dore' | 'legende';
+export interface Tint { c: string; k: number; hi?: number }
+/** Une tenue ne change que l'apparence : jamais la zone de collision. */
+export interface Skin { id: SkinId; name: string; price: number; desc: string; hide: string[]; wear: [string, 'helmet' | 'head' | 'pack' | 'chest'][]; body?: Tint; scarf?: Tint; pack?: Tint; helmet?: Tint; metal?: number; trail: string; glow?: string; tier: 'Standard' | 'Rare' | 'Épique' | 'Légendaire' }
+export const SKINS: Skin[] = [
+  { id: 'classic', name: 'Brodiro classique', price: 0, desc: 'Le seul, l’unique, le fautif.', hide: [], wear: [], trail: '#ffffff', tier: 'Standard' },
+  { id: 'recrue', name: 'Brodiro recrue', price: 500, desc: 'Premier jour. Déjà en retard.', hide: ['helmet', 'goggles'], wear: [['hat_recrue', 'helmet']], scarf: { c: '#5f7d3a', k: .9 }, pack: { c: '#b58c55', k: .5 }, trail: '#c7e08a', tier: 'Standard' },
+  { id: 'pilote', name: 'Brodiro pilote', price: 1000, desc: 'Vole haut. Atterrit moins bien.', hide: ['helmet'], wear: [['hat_pilote', 'helmet']], scarf: { c: '#f4efe2', k: .95 }, pack: { c: '#7a4b2a', k: .6 }, trail: '#bfe6ff', tier: 'Standard' },
+  { id: 'commando', name: 'Brodiro commando', price: 2000, desc: 'Invisible. Sauf quand il cancane.', hide: ['helmet', 'goggles'], wear: [['hat_commando', 'helmet'], ['face_commando', 'head']], scarf: { c: '#33402a', k: .9 }, pack: { c: '#2f3a2a', k: .75 }, trail: '#7fd15a', tier: 'Rare' },
+  { id: 'general', name: 'Brodiro général', price: 4000, desc: 'Donne des ordres. Personne n’écoute.', hide: ['helmet', 'goggles', 'pack', 'scarf'], wear: [['hat_general', 'helmet'], ['chest_general', 'chest'], ['back_general', 'pack']], trail: '#ffd34d', tier: 'Rare' },
+  { id: 'pirate', name: 'Brodiro pirate', price: 6000, desc: 'A coulé le port. Par accident.', hide: ['helmet', 'goggles', 'pack'], wear: [['hat_pirate', 'helmet'], ['face_pirate', 'head'], ['back_pirate', 'pack']], scarf: { c: '#23262e', k: .9 }, trail: '#ff8a5c', tier: 'Épique' },
+  { id: 'conducteur', name: 'Brodiro conducteur', price: 8000, desc: 'Le train partira. Sans lui.', hide: ['helmet', 'goggles', 'pack'], wear: [['hat_conducteur', 'helmet'], ['back_conducteur', 'pack']], scarf: { c: '#1f3f8a', k: .9 }, trail: '#7db4ff', tier: 'Épique' },
+  { id: 'vip', name: 'Brodiro VIP', price: 12000, desc: 'A sa place réservée. Partout.', hide: ['helmet', 'goggles', 'pack'], wear: [['hat_vip', 'helmet'], ['face_vip', 'head'], ['back_vip', 'pack']], scarf: { c: '#5b2a8c', k: .92 }, trail: '#d59bff', tier: 'Épique' },
+  { id: 'dore', name: 'Brodiro doré', price: 20000, desc: 'Douze carats de mauvaise foi.', hide: ['helmet', 'goggles'], wear: [['hat_dore', 'helmet']], body: { c: '#ffae0a', k: .95 }, scarf: { c: '#a3122a', k: .8 }, pack: { c: '#ffcf4d', k: .8 }, metal: .55, trail: '#ffe07a', glow: '#ffc93c', tier: 'Légendaire' },
+  { id: 'legende', name: 'Brodiro légendaire 5LE', price: 30000, desc: 'On raconte qu’il a déjà évité un train.', hide: ['helmet', 'goggles', 'pack'], wear: [['hat_legend', 'helmet'], ['back_legend', 'pack']], body: { c: '#2f6be0', k: .85, hi: .30 }, scarf: { c: '#ffc21f', k: .95 }, trail: '#ffd84d', glow: '#4d8dff', tier: 'Légendaire' },
+];
+export const skinById = (id: string) => SKINS.find(s => s.id === id) ?? SKINS[0];

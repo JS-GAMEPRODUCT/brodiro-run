@@ -1,0 +1,4 @@
+import fs from 'node:fs'; import { SEQ } from './record.mjs'; const pop = (t, i) => ({ t, n: 'jump', v: .35, r: 1 + i * .09, b: 'ui', p: -.6 + i * .2 });
+const intro = [...Array(7)].map((_, i) => pop(.1 + i * .065, i)).concat([0, 1, 2].map(i => ({ t: .86 + i * .085, n: 'thud', v: .75, r: 1 + i * .12, b: 'sfx', p: 0 })), [{ t: 1.2, n: 'pow', v: .3 }, { t: 1.42, n: 'smash', v: .3, r: 1.3 }, { t: 1.75, n: 'quack', v: .8 }]);
+const clips = [{ dir: 'tmp/ae_png/03', sounds: [{ t: 0, m: 'menu' }, ...intro] }, ...SEQ.map(s => ({ dir: 'tmp/rec/' + s.n, log: 'tmp/rec/' + s.n + '.json' })), { dir: 'tmp/ae_png/04', sounds: [{ t: 0, m: 'menu' }, ...intro.slice(0, 11).filter(e => e.t < 1.7).map(e => ({ ...e, t: e.t * .65 })), { t: 1.3, n: 'quack2', v: .8 }] }];
+fs.writeFileSync('tmp/montage.json', JSON.stringify({ out: 'production/renders/brodiro_gameplay.mp4', w: 864, h: 1536, fps: 60, crf: 'MEDIUM', audio: 'tmp/gameplay.wav', clips }));

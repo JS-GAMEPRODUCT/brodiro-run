@@ -1,0 +1,31 @@
+# Vérifie chaque envoi : types, règles du jeu, serveur du classement, construction du site et démarrage réel dans Chrome.
+name: Vérifier
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+permissions: { contents: read }
+concurrency: { group: verifier-${{ github.ref }}, cancel-in-progress: true }
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run server:build
+      - run: npm test
+      - name: Construire le site public
+        run: npm run build:public
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_KEY: ${{ vars.VITE_SUPABASE_KEY }}
+      - run: node tests/build.mjs
+      - name: Démarrer le jeu dans Chrome
+        run: node tests/fumee.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: site, path: dist-public, retention-days: 7 }

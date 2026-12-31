@@ -1,0 +1,15 @@
+# Réglages du projet Supabase de Brodiro Run (offre gratuite). Aucun secret ici.
+project_id = "brodiro-run"
+
+[auth]
+site_url = "https://js-gameproduct.github.io/brodiro-run/"
+additional_redirect_urls = []
+enable_signup = true
+enable_anonymous_sign_ins = true
+minimum_password_length = 8
+
+[auth.rate_limit]
+anonymous_users = 60
+
+[functions.jeu]
+verify_jwt = false
