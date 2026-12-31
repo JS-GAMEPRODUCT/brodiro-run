@@ -6,6 +6,8 @@ Préparation de la mise en ligne. Direction artistique et gameplay inchangés.
 - Sauvegarde en ligne : pseudo sans courriel, mot de passe facultatif pour changer d'appareil, file d'attente hors ligne, reprise des anciennes sauvegardes.
 - Le serveur rejoue chaque partie et vérifie achats, missions et récompenses.
 - Calculs identiques sur tous les navigateurs ; missions et semaines à l'heure de Paris.
+- Correction de la publication : GitHub Pages servait le code source au lieu du jeu compilé (écran bleu, logo cassé).
+- Démarrage surveillé : message clair et bouton « Réessayer » si un fichier manque, si le réseau coupe ou si la 3D est indisponible.
 - Mises à jour automatiques en bloc ; version publique allégée ; vérifications GitHub Actions.
 
 ## 0.9.1 — 31 décembre 2026

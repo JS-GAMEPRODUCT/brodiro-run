@@ -14,21 +14,24 @@ import { refresh, type Ach } from '../progression/progress';
 import { Store, cleanName, type Profile } from '../save/profile';
 import { IC, img } from '../ui/icons';
 import { UI, nf } from '../ui/ui';
-import { loadAssets } from './assets';
+import { Missing, loadAssets } from './assets';
 import { Engine } from './engine';
 import { Game } from './game';
 
 const Q = new URLSearchParams(location.search); const V = new THREE.Vector3();
+const demarrage = (window as unknown as { __demarrage?: { echec(t: string, x: string, d?: string): void; avance(): void; fini(): void } }).__demarrage ?? { echec() { }, avance() { }, fini() { } };
 /** Point d'entrée : relie moteur, partie, interface, son et sauvegarde. */
 export class App {
   store = new Store(); cloud: Cloud; ui: UI; audio: AudioSys; e!: Engine; g!: Game; dbg!: Debug; input!: Input; private cd = 0; private frame = 0; private lowT = 0; private coinN = 0; private coinT = 0; private spinV = .5; private drag = false; private quack = 6; private lastUp: Record<string, number> = {}; private started = 0; auto = Q.has('auto'); private stale = false; onStale?: () => void;
   /** Pilote automatique, parcours imposé ou départ avancé : la course ne compte ni pour la progression en ligne ni pour le classement. */
   private trial = this.auto || Q.has('seed') || Q.has('start');
   constructor() { this.cloud = new Cloud(this.store, () => this.synced(), n => this.told(n)); this.audio = new AudioSys(this.store.p.settings); refresh(this.store.p, this.cloud.now()); this.ui = new UI(this.store, this.cloud, { act: (a, v, el) => this.act(a, v, el), input: (n, v) => { (this.store.p.settings as unknown as Record<string, number>)[n] = +v; this.audio.apply(this.store.p.settings); this.store.soon(); if (n === 'sfx') this.audio.play('coin', { gap: .15 }); if (n === 'ui') this.audio.play('click', { bus: 'ui', gap: .15 }); } }); }
-  async boot() {
-    const L = document.getElementById('load')!, bar = L.querySelector('i') as HTMLElement, tip = L.querySelector('p')!; const intro = Q.has('nofocus') ? Promise.resolve() : playIntro(L.querySelector('img')!); tip.textContent = LOADING[Math.floor(Math.random() * LOADING.length)]; let a; try { a = await loadAssets(f => { bar.style.transform = `scaleX(${(f * .9).toFixed(3)})`; }); } catch (e) { tip.innerHTML = 'La base ne répond pas. Vérifie ta connexion.<br><button class="btn y" style="margin-top:.8em" onclick="location.reload()">Réessayer</button>'; throw e; }
+  /** Démarre le jeu. Tout échec affiche un message et un bouton « Réessayer » (surveillance écrite dans index.html). */
+  async boot() { try { await this.start(); demarrage.fini(); } catch (e) { console.error(e); const m = (e as Error)?.message ?? String(e); if (e instanceof Missing) demarrage.echec('La base ne répond pas', 'Vérifie ta connexion, puis réessaie.', m); else if (/webgl/i.test(m)) demarrage.echec('Affichage 3D indisponible', 'Mets ton navigateur à jour, ferme les autres onglets, ou essaie avec Safari ou Chrome.', m); else demarrage.echec('Le jeu n’a pas pu démarrer', 'Réessaie. Si le problème revient, envoie une capture de cet écran.', m); throw e; } }
+  private async start() {
+    const L = document.getElementById('load')!, bar = L.querySelector('i') as HTMLElement, tip = L.querySelector('p')!; const intro = Q.has('nofocus') ? Promise.resolve() : playIntro(L.querySelector('img')!); tip.textContent = LOADING[Math.floor(Math.random() * LOADING.length)]; demarrage.avance(); const a = await loadAssets(f => { bar.style.transform = `scaleX(${(f * .9).toFixed(3)})`; demarrage.avance(); });
     const s = this.store.p.settings, q = (Q.get('q') as QualityId) || (s.quality === 'auto' ? guessQuality() : s.quality); const e = this.e = new Engine(document.getElementById('c') as HTMLCanvasElement, q); if (Q.has('dpr')) { e.autoRes = false; e.dpr = +Q.get('dpr')!; e.resize(); } const g = this.g = new Game(e, a); g.setSkin(this.store.p.skin); g.rig.reduce = s.reduce || matchMedia('(prefers-reduced-motion:reduce)').matches; if (Q.has('start')) g.startAt = +Q.get('start')!; this.dbg = new Debug(this.ui.root, e, g, a); if (Q.has('debug')) this.dbg.toggle(true);
-    bar.style.transform = 'scaleX(.95)'; await new Promise(r => setTimeout(r, 30)); g.update(.016); const un = g.world.warm(); await e.r.compileAsync(e.scene, e.cam); e.render(); un(); bar.style.transform = 'scaleX(1)'; await intro;
+    bar.style.transform = 'scaleX(.95)'; demarrage.avance(); await new Promise(r => setTimeout(r, 30)); g.update(.016); const un = g.world.warm(); await e.r.compileAsync(e.scene, e.cam); e.render(); un(); bar.style.transform = 'scaleX(1)'; await intro;
     this.bind(); e.start(); L.classList.add('off'); setTimeout(() => L.remove(), 600); this.home(true); void this.audio.prepare(); if (this.store.status === 'restored') this.ui.toast(IC.check, 'Sauvegarde réparée', 'La copie de secours a pris le relais.'); if (this.store.status === 'memory') this.ui.toast(IC.warn, 'Sauvegarde impossible', 'La navigation privée bloque l’enregistrement.'); this.cloud.soon(); if (this.auto) this.play(); (window as unknown as { __ready: boolean }).__ready = true;
   }
   private bind() {

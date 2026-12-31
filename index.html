@@ -4,5 +4,21 @@
 <meta name="description" content="Brodiro, le canard le plus maladroit de la 5LE, prend la fuite. Cours, saute, glisse et évite les trains rouillés.">
 <meta name="theme-color" content="#4a9fe8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Brodiro Run"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" href="./icon-32.png"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="preload" as="image" href="./assets/ui/logo_parts.webp"><link rel="manifest" href="./manifest.webmanifest">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#4a9fe8}</style></head>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#4a9fe8}#err{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7em;padding:1.5em;box-sizing:border-box;text-align:center;color:#fff;background:rgba(12,24,54,.72);font:600 17px/1.35 'Baloo 2',system-ui,sans-serif}#err b{font:400 1.6em/1.1 'Lilita One',system-ui,sans-serif}#err p{margin:0;max-width:26em}#err small{opacity:.75;max-width:32em;overflow-wrap:anywhere}#err button{font:400 1.3em/1 'Lilita One',system-ui,sans-serif;color:#14264f;border:.2em solid #14264f;border-radius:1em;padding:.6em 1.2em .7em;background:linear-gradient(#ffdc55,#ffab12);box-shadow:0 .25em 0 #0c1836;cursor:pointer;margin-top:.3em}</style>
+<script>
+/* Surveillance du démarrage, écrite dans la page pour fonctionner même si aucun autre fichier ne se charge. Jamais d'écran bleu sans explication. */
+(function(){
+var minuterie,fini=false,boite=null,DELAI=window.__delai||30000;
+function fermer(){if(boite){boite.remove();boite=null}}
+function montrer(titre,texte,detail){if(fini)return;fermer();if(!document.body){addEventListener('DOMContentLoaded',function(){montrer(titre,texte,detail)});return}
+boite=document.createElement('div');boite.id='err';boite.setAttribute('role','alert');[['b',titre],['p',texte],['small',detail||'']].forEach(function(x){if(!x[1])return;var e=document.createElement(x[0]);e.textContent=x[1];boite.appendChild(e)});
+var b=document.createElement('button');b.type='button';b.textContent='Réessayer';b.onclick=recommencer;boite.appendChild(b);document.body.appendChild(boite)}
+/* Repart sur des fichiers neufs : le cache du jeu est vidé si le réseau est là. La sauvegarde n'est jamais touchée. */
+function recommencer(){var r=function(){location.reload()};if(navigator.onLine===false||!('serviceWorker' in navigator)||!window.caches)return r();setTimeout(r,2500);
+navigator.serviceWorker.getRegistrations().then(function(l){return Promise.all(l.map(function(x){return x.unregister()}))}).then(function(){return caches.keys()}).then(function(k){return Promise.all(k.filter(function(n){return n.indexOf('brodiro-')===0}).map(function(n){return caches.delete(n)}))}).then(r,r)}
+function armer(){clearTimeout(minuterie);if(!fini)minuterie=setTimeout(function(){if(document.hidden)return armer();montrer('C’est plus long que prévu','Le chargement continue. Tu peux patienter ou réessayer.',navigator.onLine===false?'Aucune connexion Internet.':'')},DELAI)}
+var c=window.__demarrage={echec:function(t,x,d){clearTimeout(minuterie);montrer(t,x,d)},avance:function(){fermer();armer()},fini:function(){fini=true;clearTimeout(minuterie);fermer()}};
+addEventListener('error',function(e){var t=e.target;if(fini||!t)return;if(!t.tagName){if(e.filename&&e.filename.indexOf(location.origin)===0)c.echec('Le jeu n’a pas pu démarrer','Réessaie. Si le problème revient, envoie une capture de cet écran.',e.message);return}if(t.tagName==='IMG'){t.style.visibility='hidden';return}if(t.tagName==='SCRIPT'||t.tagName==='LINK'&&t.rel==='stylesheet')c.echec('Le jeu n’a pas pu démarrer','Un fichier du jeu est introuvable ou la connexion a été coupée.','Fichier : '+(t.src||t.href).split('/').pop())},true);
+armer()})();
+</script></head>
 <body><canvas id="c"></canvas><div id="ui"><div id="load"><img src="./assets/ui/logo.webp" alt="Brodiro Run"><div class="bar"><i style="transform:scaleX(0)"></i></div><p></p></div></div><script type="module" src="/src/main.ts"></script></body></html>

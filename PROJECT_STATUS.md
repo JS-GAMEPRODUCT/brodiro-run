@@ -1,6 +1,6 @@
 # État du projet — 31 décembre 2026, version 1.0.0-rc.1
 
-**Le jeu est complet. Le classement commun et la sauvegarde en ligne sont écrits et testés avec un serveur imité sur ce PC. Les sources sont sur un dépôt GitHub privé, où chaque envoi est vérifié automatiquement. Le jeu n'est pas encore public : il reste à créer la base Supabase et à publier le site. Aucun essai sur un vrai téléphone.**
+**Le jeu est complet. Le classement commun et la sauvegarde en ligne sont écrits et testés avec un serveur imité sur ce PC. Le jeu est publié à https://js-gameproduct.github.io/brodiro-run/ depuis un dépôt GitHub public. Le classement commun n'est pas encore relié : il reste à créer la base Supabase. Aucun essai sur un vrai téléphone.**
 
 ## Lancer
 `npm run build`, puis `npm run preview` → http://localhost:4173 (ou `npm run dev` → http://localhost:5173).
@@ -29,7 +29,7 @@ Voir [ROADMAP.md](ROADMAP.md).
 - Essais sur vrais iPhone et Android.
 - Écoute du mixage par une oreille humaine : les niveaux ont été réglés par calcul.
 - Équilibrage avec de vrais joueurs.
-- Créer le projet Supabase, publier la fonction et le site, puis lancer `node tests/site.mjs` à l'adresse publique.
+- Créer le projet Supabase, publier la fonction, renseigner les variables `VITE_SUPABASE_URL` et `VITE_SUPABASE_KEY` du dépôt, republier, puis lancer `node tests/site.mjs`.
 - Retirer les fichiers de l'ancien serveur local, remplacés : `server/local.ts`, `server/run-local.mjs`, `server/supabase/`, `tests/online.mjs`, `src/network/leaderboard.ts`.
 
 ## Limites connues

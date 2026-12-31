@@ -20,6 +20,6 @@ export function drawLogo(c: CanvasRenderingContext2D, img: CanvasImageSource, w:
 }
 /** Remplace le logo fixe de l'écran de chargement par l'animation. Renvoie une promesse tenue quand le mot est lisible, pour ne pas couper l'ouverture. */
 export function playIntro(img: HTMLImageElement): Promise<void> {
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches || sessionStorage.getItem('br-intro')) return Promise.resolve();
+  let seen = false; try { seen = !!sessionStorage.getItem('br-intro'); } catch { /* stockage bloqué par le navigateur : l'ouverture est simplement rejouée */ } if (seen || matchMedia('(prefers-reduced-motion:reduce)').matches) return Promise.resolve();
   return new Promise(done => { const s = new Image(); s.onerror = () => done(); s.onload = () => { try { sessionStorage.setItem('br-intro', '1'); } catch { /* stockage indisponible */ } const cv = document.createElement('canvas'), r = Math.min(2, devicePixelRatio || 1), w = img.clientWidth || 340; cv.width = Math.round(w * r); cv.height = Math.round(w * r * (H + M) / W); cv.style.cssText = `width:${w}px;height:${Math.round(w * (H + M) / W)}px;margin-top:${-Math.round(w * M / W)}px`; cv.className = 'li'; img.replaceWith(cv); const c = cv.getContext('2d')!; let t0 = 0; const f = (n: number) => { t0 ||= n; const t = (n - t0) / 1000; drawLogo(c, s, cv.width, Math.min(t, LOGO_TIME + .1)); if (t < LOGO_TIME && cv.isConnected) requestAnimationFrame(f); else done(); }; requestAnimationFrame(f); }; s.src = import.meta.env.BASE_URL + 'assets/ui/logo_parts.webp'; });
 }
