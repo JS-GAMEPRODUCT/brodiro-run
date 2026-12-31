@@ -6,7 +6,9 @@ on:
   workflow_dispatch:
   workflow_call:
 permissions: { contents: read }
-concurrency: { group: verifier-${{ github.ref }}, cancel-in-progress: true }
+concurrency:
+  group: verifier-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verifier:
     runs-on: ubuntu-latest
