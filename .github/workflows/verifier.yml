@@ -1,14 +1,14 @@
-# Vérifie chaque envoi : types, règles du jeu, serveur du classement, construction du site et démarrage réel dans Chrome.
-name: Vérifier
+# À chaque envoi sur main : vérifier, compiler, publier le dossier compilé sur GitHub Pages, puis contrôler les fichiers réellement servis à l'adresse publique.
+# Réglage nécessaire du dépôt : Settings → Pages → Source = « GitHub Actions ». Avec « Deploy from a branch », GitHub publierait le code source brut et le jeu ne démarrerait pas.
+name: Vérifier et publier
 on:
   push: { branches: [main] }
   pull_request:
   workflow_dispatch:
-  workflow_call:
 permissions: { contents: read }
 concurrency:
   group: verifier-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   verifier:
     runs-on: ubuntu-latest
@@ -29,5 +29,27 @@ jobs:
       - run: node tests/build.mjs
       - name: Démarrer le jeu dans Chrome
         run: node tests/fumee.mjs
-      - uses: actions/upload-artifact@v7
-        with: { name: site, path: dist-public, retention-days: 7 }
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist-public }
+  publier:
+    needs: verifier
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { pages: write, id-token: write }
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
+  controler:
+    needs: publier
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Contrôler les fichiers servis en ligne
+        run: node tests/en_direct.mjs
