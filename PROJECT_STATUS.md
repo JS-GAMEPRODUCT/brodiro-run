@@ -1,6 +1,6 @@
 # État du projet — 31 décembre 2026, version 1.0.0-rc.1
 
-**Le jeu est complet. Le classement commun et la sauvegarde en ligne sont écrits et testés avec un serveur imité sur ce PC. Rien n'est encore en ligne : il reste à créer la base Supabase et à publier le site. Aucun essai sur un vrai téléphone.**
+**Le jeu est complet. Le classement commun et la sauvegarde en ligne sont écrits et testés avec un serveur imité sur ce PC. Les sources sont sur un dépôt GitHub privé, où chaque envoi est vérifié automatiquement. Le jeu n'est pas encore public : il reste à créer la base Supabase et à publier le site. Aucun essai sur un vrai téléphone.**
 
 ## Lancer
 `npm run build`, puis `npm run preview` → http://localhost:4173 (ou `npm run dev` → http://localhost:5173).
